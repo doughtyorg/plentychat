@@ -1,0 +1,8 @@
+{$DOMAIN} {
+	reverse_proxy app:3000 {
+		# Replaces whatever a visitor sent, so limits per address can't be dodged.
+		header_up X-Bettercom-Client-IP {remote_host}
+		header_up -X-Bettercom-Tooling
+		flush_interval -1
+	}
+}

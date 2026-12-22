@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Chat with support</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/article.css">
+  <link rel="stylesheet" href="/chat.css">
+  <link rel="stylesheet" href="/engagement.css">
+  <script src="/chat.js" type="module"></script>
+</head>
+<body>
+  <main class="chat-card" aria-label="Support chat" data-config-pending data-brand-pending>
+    <header class="chat-header">
+      <button id="chat-back" class="round-button chat-back" type="button" aria-label="Back"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="chat-identity"><h1 id="chat-title" tabindex="-1">Support</h1><p id="chat-subtitle">Customer support</p><span id="chat-reply-expectation" class="chat-reply-expectation" role="status" hidden></span></div>
+      <button id="request-call" class="round-button" type="button" aria-label="Request a call" title="Request a call" hidden><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 4.5H6.2a1.7 1.7 0 0 0-1.7 1.9 14.6 14.6 0 0 0 13.1 13.1 1.7 1.7 0 0 0 1.9-1.7v-2.4a1 1 0 0 0-.7-1l-2.9-1a1 1 0 0 0-1 .2l-1.4 1.3a11.5 11.5 0 0 1-5.4-5.4l1.3-1.4a1 1 0 0 0 .2-1l-1-2.9a1 1 0 0 0-1-.7z"/></svg></button>
+      <button id="open-chat-search" class="round-button" type="button" aria-label="Search conversation" aria-expanded="false" aria-controls="chat-search" hidden><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      <button id="close-chat" class="round-button" type="button" aria-label="Close chat" hidden><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </header>
+    <p id="chat-announcement" class="chat-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+    <section id="widget-call" class="messenger-call" aria-label="Messenger call" hidden></section>
+    <div id="chat-loading" class="chat-loading" role="status" tabindex="-1">Opening chat…</div>
+    <section id="widget-home-space" class="chat-home-space" aria-labelledby="widget-home-title" hidden>
+      <div class="greeting"><div class="chat-team-avatars" data-team-avatars hidden aria-hidden="true"></div><p class="greeting-hello">Hi there 👋</p><h2 id="widget-home-title" tabindex="-1"></h2></div>
+      <div class="home-body">
+        <p class="chat-out-of-office" data-workspace-out-of-office hidden></p>
+        <div id="widget-home-recent" class="chat-home-recent" hidden>
+          <h3 id="widget-home-recent-title">Recent message</h3>
+          <ul aria-labelledby="widget-home-recent-title"></ul>
+        </div>
+        <div id="widget-home-cards"></div>
+        <p class="chat-powered-by"><a href="https://plentychat.co/?utm_source=messenger&amp;utm_medium=powered_by" target="_blank" rel="noopener"><svg class="plentychat-mark" aria-hidden="true" focusable="false"><use href="#plentychat-mark"/></svg>Powered by PlentyChat</a></p>
+      </div>
+    </section>
+    <section id="welcome-chat" class="welcome-chat" aria-labelledby="welcome-title" hidden>
+      <div class="greeting">
+        <div class="chat-team-avatars" data-team-avatars hidden aria-hidden="true"></div>
+        <p class="greeting-hello">Hi there 👋</p>
+        <h2 id="welcome-title">How can we help?</h2>
+      </div>
+      <div class="welcome-body">
+        <p class="chat-out-of-office" data-workspace-out-of-office hidden></p>
+        <div id="chat-ai-welcome" class="chat-ai-welcome" hidden>
+          <div class="chat-ai-welcome-head"><strong id="chat-ai-welcome-name">AI Assistant</strong><span class="chat-ai-badge">AI</span></div>
+          <p id="chat-ai-welcome-text"></p>
+        </div>
+        <div id="chat-ai-starters" class="chat-ai-starters" hidden></div>
+        <p id="chat-search-first-note" hidden>Search help articles before starting a chat.</p>
+        <form id="draft-chat" class="draft-chat">
+          <div class="draft-card-heading">
+            <h3 class="draft-card-title">Send us a message</h3>
+            <p id="welcome-reply-time" class="draft-card-note" hidden></p>
+          </div>
+          <label for="first-message">Your message</label>
+          <div class="draft-composer">
+            <textarea id="first-message" name="message" maxlength="4000" placeholder="Ask us a question…" rows="3" required></textarea>
+            <ul data-image-previews class="chat-file-previews" aria-label="Selected files" hidden></ul>
+            <p data-image-status class="chat-file-status" role="status" hidden></p>
+            <div class="composer-actions">
+              <label class="chat-file-picker"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.4l-7.9 7.9a5 5 0 0 1-7.1-7.1l7.9-7.9a3.3 3.3 0 0 1 4.7 4.7l-7.9 7.9a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></svg>Attach files <input type="file" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,.pdf" multiple></label>
+              <button class="action-button" type="submit">Add your details <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </form>
+        <div class="welcome-help-card">
+          <button id="open-help-from-home" class="chat-home-help" type="button"><span class="icon i-search" aria-hidden="true"></span> Search help articles <span aria-hidden="true">›</span></button>
+          <div id="welcome-help-links" class="welcome-help-links" hidden></div>
+        </div>
+        <aside id="chat-article-preview" class="chat-article-preview" aria-labelledby="chat-article-preview-title" hidden>
+          <h2 id="chat-article-preview-title">Sample article</h2>
+        </aside>
+        <p class="chat-powered-by"><a href="https://plentychat.co/?utm_source=messenger&amp;utm_medium=powered_by" target="_blank" rel="noopener"><svg class="plentychat-mark" aria-hidden="true" focusable="false"><use href="#plentychat-mark"/></svg>Powered by PlentyChat</a></p>
+      </div>
+    </section>
+    <form id="start-chat" class="start-chat" aria-labelledby="contact-title" hidden>
+      <h2 id="contact-title">Introduce yourself</h2>
+      <p class="chat-out-of-office" data-workspace-out-of-office hidden></p>
+      <div class="draft-preview">
+        <div class="draft-heading"><span>Your message</span><button id="edit-message" type="button">Edit</button></div>
+        <p id="draft-text"></p>
+        <ul id="draft-file-summary" class="chat-file-previews" aria-label="Attached files" hidden></ul>
+      </div>
+      <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <button class="action-button" type="submit">Send message <span class="icon i-send" aria-hidden="true"></span></button>
+    </form>
+    <div id="active-chat" class="active-chat" hidden>
+      <p id="chat-queue-position" class="chat-queue-position" role="status" hidden></p>
+      <form id="chat-search" class="chat-search" role="search" aria-label="Search this conversation" hidden>
+        <input type="search" name="query" placeholder="Search messages" aria-label="Search messages" maxlength="150" autocomplete="off">
+        <output id="chat-search-count" aria-live="polite"></output>
+        <button id="chat-search-prev" class="button" type="button" aria-label="Previous match" title="Previous match">↑</button>
+        <button id="chat-search-next" class="button" type="submit" aria-label="Next match" title="Next match">↓</button>
+        <button id="close-chat-search" class="button" type="button" aria-label="Close conversation search" title="Close conversation search">×</button>
+      </form>
+      <div id="chat-messages" class="chat-messages" role="log" aria-live="off" aria-label="Chat messages" tabindex="0"><div id="chat-thread-notes" class="chat-thread-notes"><p id="chat-ai-handoff-status" class="chat-ai-handoff-status" role="status" hidden></p><p id="chat-out-of-office" class="chat-out-of-office" role="status" hidden></p></div></div>
+      <div class="thread-footer">
+        <p id="chat-typing" class="chat-typing" role="status"></p>
+        <div id="chat-ai-handoff-bar" class="chat-ai-handoff-bar" hidden>
+          <button id="chat-ai-handoff-btn" class="button" type="button">Talk to a human</button>
+          <button id="chat-ai-resolve-btn" class="button" type="button">That helped</button>
+        </div>
+        <form id="chat-ai-handoff-form" class="chat-ai-handoff-form" hidden>
+          <p>Leave your details so a teammate can follow up with you.</p>
+          <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <div class="chat-ai-handoff-actions">
+            <button type="submit" class="action-button">Connect to team</button>
+            <button type="button" id="chat-ai-handoff-cancel" class="button">Cancel</button>
+          </div>
+        </form>
+        <p id="ticket-status-update" class="ticket-status-update" role="status" hidden></p>
+        <details id="chat-tickets" class="chat-tickets" hidden>
+          <summary>Tickets</summary>
+          <div id="chat-ticket-forms"></div>
+          <div id="chat-ticket-list" aria-live="polite"></div>
+        </details>
+        <div id="closed-thread" class="closed-thread" hidden>
+          <span id="closed-thread-text" role="status">Conversation resolved. Reply to reopen.</span>
+          <button id="start-new-chat" class="start-new-chat" type="button">Start a new conversation</button>
+        </div>
+        <div id="whatsapp-handoff" class="closed-thread" hidden>
+          <button id="prepare-whatsapp-handoff" class="button" type="button">Continue on WhatsApp</button>
+          <a id="open-whatsapp-handoff" class="button" rel="noopener noreferrer" target="_blank" hidden>Open WhatsApp</a>
+          <p id="whatsapp-handoff-status" role="status" hidden></p>
+        </div>
+        <form id="chat-rating" class="chat-rating" hidden>
+          <fieldset>
+            <legend>Rate your conversation</legend>
+            <div class="chat-rating-faces">
+              <button type="submit" name="score" value="1" class="chat-rating-face" aria-label="Terrible" title="Terrible">😠</button>
+              <button type="submit" name="score" value="2" class="chat-rating-face" aria-label="Bad" title="Bad">🙁</button>
+              <button type="submit" name="score" value="3" class="chat-rating-face" aria-label="OK" title="OK">😐</button>
+              <button type="submit" name="score" value="4" class="chat-rating-face" aria-label="Great" title="Great">😃</button>
+              <button type="submit" name="score" value="5" class="chat-rating-face" aria-label="Amazing" title="Amazing">🤩</button>
+            </div>
+          </fieldset>
+        </form>
+        <p id="rating-sent" class="closed-thread" role="status" hidden><span id="rating-sent-face" class="chat-rating-chosen" aria-hidden="true"></span> Thanks for rating your support.</p>
+        <div id="chat-workflow-choices" class="chat-workflow-choices" role="group" aria-label="Choose a reply" hidden></div>
+        <form id="chat-verify-email" class="chat-workflow-choices" hidden>
+          <p id="chat-verify-address"></p>
+          <label>Verification code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+          <button type="submit" class="button">Verify email</button>
+          <p id="chat-verify-status" role="status"></p>
+        </form>
+        <form id="chat-reply" class="chat-reply">
+          <ul data-image-previews class="chat-file-previews" aria-label="Selected files" hidden></ul>
+          <p data-image-status class="chat-file-status" role="status" hidden></p>
+          <div class="chat-reply-row">
+            <textarea name="message" aria-label="Write a reply" placeholder="Write a reply…" rows="1" maxlength="4000" required></textarea>
+            <label class="chat-file-picker"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.4l-7.9 7.9a5 5 0 0 1-7.1-7.1l7.9-7.9a3.3 3.3 0 0 1 4.7 4.7l-7.9 7.9a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></svg>Attach files <input type="file" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,.pdf" multiple></label>
+            <button class="action-button send-button" type="submit" aria-label="Send message"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5.5M6 11l6-6 6 6"/></svg></button>
+          </div>
+        </form>
+        <p class="chat-powered-by"><a href="https://plentychat.co/?utm_source=messenger&amp;utm_medium=powered_by" target="_blank" rel="noopener"><svg class="plentychat-mark" aria-hidden="true" focusable="false"><use href="#plentychat-mark"/></svg>Powered by PlentyChat</a></p>
+      </div>
+    </div>
+    <p id="chat-error" class="chat-error" role="alert" hidden></p>
+    <section id="chat-messages-space" class="chat-messages-space" aria-labelledby="widget-messages-title" hidden>
+      <h2 id="widget-messages-title" tabindex="-1">Messages</h2>
+      <p id="widget-messages-status" role="status"></p>
+      <ul id="widget-message-history" aria-label="Your conversations"></ul>
+      <button id="widget-more-conversations" class="button" type="button" hidden>Load older conversations</button>
+      <div class="space-footer">
+        <button id="widget-new-conversation" class="action-button" type="button">Send us a message <svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+      </div>
+    </section>
+    <section id="chat-ticket-space" class="chat-ticket-space" aria-labelledby="widget-tickets-title" hidden>
+      <h2 id="widget-tickets-title" tabindex="-1">Your tickets</h2>
+      <a id="widget-company-portal" class="button" target="_blank" rel="noopener" hidden>Customer portal</a>
+      <p id="widget-ticket-feedback" role="status"></p>
+      <form id="widget-ticket-editor" hidden>
+        <label>Ticket type<select name="typeId" required></select></label>
+        <label>Ticket title<input name="title" maxlength="160" required></label>
+        <fieldset id="widget-ticket-contact"><legend>Your details</legend>
+          <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </fieldset>
+        <div id="widget-ticket-attributes"></div>
+        <p id="widget-ticket-error" class="chat-ticket-error" role="alert" hidden></p>
+        <div class="widget-ticket-actions">
+          <button class="action-button" type="submit">Submit ticket</button>
+          <button class="button" id="widget-cancel-ticket" type="button">Cancel</button>
+        </div>
+      </form>
+      <div id="widget-ticket-results" aria-live="polite"></div>
+      <div class="space-footer">
+        <button id="widget-new-ticket" class="action-button" type="button" hidden>New ticket</button>
+      </div>
+    </section>
+    <section id="chat-help-space" class="chat-help-space" aria-labelledby="chat-help-title" hidden>
+      <h2 id="chat-help-title" tabindex="-1">Help</h2>
+      <form id="chat-help-search" class="chat-help-search" role="search">
+        <input id="chat-help-query" type="search" name="query" maxlength="150" aria-label="Search help articles" placeholder="Search help articles">
+        <button class="button" type="submit"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Search</button>
+      </form>
+      <nav id="chat-help-breadcrumbs" class="chat-help-breadcrumbs" aria-label="Help collections" hidden></nav>
+      <p id="chat-help-status" role="status"></p>
+      <button id="chat-help-retry" class="button" type="button" hidden>Try again</button>
+      <div id="chat-help-results" class="chat-help-results"></div>
+      <button id="start-chat-from-help" class="action-button chat-help-continue" type="button" hidden>Start a chat</button>
+    </section>
+    <section id="chat-engagement" class="chat-engagement" aria-labelledby="chat-engagement-heading" hidden>
+      <h2 id="chat-engagement-heading" tabindex="-1"></h2>
+      <p id="chat-engagement-feedback" role="alert"></p>
+      <div id="chat-engagement-content"></div>
+    </section>
+    <nav class="chat-spaces" aria-label="Messenger spaces">
+      <button type="button" id="choose-home-space" aria-controls="widget-home-space" aria-pressed="false"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+      <button type="button" id="choose-messages-space" aria-controls="chat-messages-space" aria-pressed="false"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg>Messages</button>
+      <button type="button" id="choose-ticket-space" aria-controls="chat-ticket-space" aria-pressed="false"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/></svg>Tickets</button>
+      <button type="button" id="choose-help-space" aria-controls="chat-help-space" aria-pressed="false"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.9v.1"/></svg>Help</button>
+      <button type="button" id="choose-engagement-survey" aria-controls="chat-engagement" aria-pressed="false" hidden><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Surveys</button>
+      <button type="button" id="choose-engagement-checklist" aria-controls="chat-engagement" aria-pressed="false" hidden><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 7h9.5M10 12h9.5M10 17h9.5"/><path d="M4.5 7l1.2 1.2L8 6M4.5 12l1.2 1.2L8 11M4.5 17l1.2 1.2L8 16"/></svg>Tasks</button>
+      <button type="button" id="choose-engagement-news" aria-controls="chat-engagement" aria-pressed="false" hidden><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 10v4a1 1 0 0 0 1 1h2l5.5 4V5L7.5 9h-2a1 1 0 0 0-1 1z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10"/></svg>News</button>
+    </nav>
+    <dialog id="chat-post-dialog" aria-labelledby="chat-post-title" aria-describedby="chat-post-description">
+      <div class="chat-post-paper">
+        <header class="chat-post-header">
+          <h2 id="chat-post-title" tabindex="-1"></h2>
+          <button class="round-button" id="close-chat-post" type="button" aria-label="Close announcement"><span class="icon i-close" aria-hidden="true"></span></button>
+        </header>
+        <div class="chat-post-scroll">
+          <p id="chat-post-description" hidden></p>
+          <div class="article-prose" id="chat-post-content"></div>
+          <div id="chat-post-controls"></div>
+          <p id="chat-post-status" role="status"></p>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="chat-article-reader" class="chat-article-reader" aria-labelledby="chat-article-title">
+      <header class="chat-article-header">
+        <form method="dialog"><button class="button" type="submit" autofocus><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg> <span id="chat-article-back-label">Back to chat</span></button></form>
+        <a id="chat-article-link" class="button icon-button" target="_blank" rel="noopener" aria-label="Open in Help Center" title="Open in Help Center"><span class="icon i-external" aria-hidden="true"></span></a>
+      </header>
+      <div id="chat-article-scroll" class="chat-article-scroll">
+        <div class="article-prose">
+          <h1 id="chat-article-title"></h1>
+          <p id="chat-article-summary" class="article-summary" hidden></p>
+          <div id="chat-article-body"></div>
+        </div>
+        <p id="chat-article-status" role="status"></p>
+      </div>
+    </dialog>
+    <dialog id="chat-image-viewer" class="chat-image-viewer" tabindex="-1" aria-labelledby="chat-image-title">
+      <header class="chat-image-header">
+        <form method="dialog"><button id="chat-image-close" class="button" type="submit" autofocus><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg> <span id="chat-image-back-label">Back to chat</span></button></form>
+        <h2 id="chat-image-title" class="chat-image-title"></h2>
+        <div class="chat-image-actions">
+          <button id="chat-image-zoom" class="button" type="button" aria-pressed="false">Zoom in</button>
+          <button id="chat-image-download" class="button" type="button" disabled>Download</button>
+        </div>
+      </header>
+      <div id="chat-image-stage" class="chat-image-stage">
+        <button id="chat-image-prev" class="chat-image-nav prev" type="button" aria-label="Previous image" hidden><span class="icon i-left" aria-hidden="true"></span></button>
+        <div id="chat-image-viewport" class="chat-image-viewport" tabindex="-1">
+          <img id="chat-image-preview" alt="" hidden>
+          <p id="chat-image-status" class="chat-image-status" role="status" hidden></p>
+        </div>
+        <button id="chat-image-next" class="chat-image-nav next" type="button" aria-label="Next image" hidden><span class="icon i-right" aria-hidden="true"></span></button>
+      </div>
+      <p id="chat-image-caption" class="chat-image-caption" hidden></p>
+    </dialog>
+  </main>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false"><symbol id="plentychat-mark" viewBox="0 0 24 24"><rect class="mark-tile" width="24" height="24" rx="5.5"/><path class="mark-letter" d="M5.6 4.6h3.1V20H5.6z"/><circle class="mark-bowl" cx="13.4" cy="10.2" r="4.3"/><path class="mark-tail" d="M14.6 12.8l1.6 1.9-.4-2.6z"/></symbol></svg>
+</body>
+</html>

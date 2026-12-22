@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messenger live preview</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/chat.css">
+  <link rel="stylesheet" href="/messenger-brand-editor.css">
+</head>
+<body class="messenger-preview-stage" data-launcher-side="right">
+  <div class="preview-site" aria-hidden="true"><span></span><span></span><span></span></div>
+  <main class="chat-card" id="preview-chat" data-space="home" data-powered-by aria-label="Sample Messenger">
+    <header class="chat-header">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="chat-identity"><h1 id="preview-title">Support</h1><p>Customer support</p></div>
+      <button id="preview-close" class="round-button" type="button" aria-label="Close chat"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </header>
+    <section class="chat-home-space" id="preview-home-space">
+      <div class="greeting"><p class="greeting-hello">Hi there 👋</p><h2>How can we help?</h2></div>
+      <div class="home-body">
+        <button class="chat-home-help" type="button" data-home-card="chat" data-preview-space="home"><span>Send us a message</span><span aria-hidden="true">›</span></button>
+        <button class="chat-home-help" type="button" data-preview-space="help"><span>Search help articles</span><span aria-hidden="true">›</span></button>
+        <p class="chat-powered-by"><a><svg class="plentychat-mark" aria-hidden="true" focusable="false"><use href="#plentychat-mark"/></svg>Powered by PlentyChat</a></p>
+      </div>
+    </section>
+    <section class="chat-messages-space" id="preview-messages-space" hidden>
+      <h2>Messages</h2>
+      <p class="space-empty">No conversations yet.</p>
+      <div class="space-footer">
+        <button type="button" class="action-button" data-preview-space="home">Send us a message <svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+      </div>
+    </section>
+    <section class="chat-ticket-space" id="preview-tickets-space" hidden>
+      <h2>Your tickets</h2><p class="space-empty">No tickets yet.</p>
+    </section>
+    <section class="chat-help-space" id="preview-help-space" hidden>
+      <h2 id="preview-help-title">Help</h2>
+      <div class="chat-help-search"><input type="search" aria-label="Search help articles" placeholder="Search help articles"></div>
+    </section>
+    <nav class="chat-spaces" aria-label="Messenger spaces">
+      <button type="button" data-preview-space="home" aria-pressed="true"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+      <button type="button" data-preview-space="messages" aria-pressed="false"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg>Messages</button>
+      <button type="button" data-preview-space="tickets" aria-pressed="false"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/></svg>Tickets</button>
+      <button type="button" data-preview-space="help" aria-pressed="false"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.9v.1"/></svg>Help</button>
+    </nav>
+  </main>
+  <button id="preview-launcher" type="button" aria-expanded="true" aria-controls="preview-chat" aria-label="Close chat">
+    <span class="preview-launcher-mark" aria-hidden="true"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8 8 0 0 1-11.8 7L4 19.8l1.3-4.4A8 8 0 1 1 20.5 11.5z"/></svg></span>
+    <span class="preview-launcher-close" aria-hidden="true"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 9.5 12 15l5.5-5.5"/></svg></span>
+    <span class="preview-launcher-label">Chat with us</span>
+  </button>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false"><symbol id="plentychat-mark" viewBox="0 0 24 24"><rect class="mark-tile" width="24" height="24" rx="5.5"/><path class="mark-letter" d="M5.6 4.6h3.1V20H5.6z"/><circle class="mark-bowl" cx="13.4" cy="10.2" r="4.3"/><path class="mark-tail" d="M14.6 12.8l1.6 1.9-.4-2.6z"/></symbol></svg>
+</body>
+</html>

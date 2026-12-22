@@ -1,0 +1,25 @@
+# PlentyChat with automatic HTTPS. Run ./setup.sh first: it writes .env.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SUPPORT_ORIGIN: https://${DOMAIN:?Run ./setup.sh first}
+      # The app takes visitors' addresses from Caddy, which is the only way in: don't publish port 3000.
+      SUPPORT_BEHIND_WORKER: "1"
+    volumes:
+      - data:/var/lib/bettercom
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+volumes:
+  data:
+  caddy:

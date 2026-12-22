@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!*.mjs
+!public/
+!public/**
+!marketing/
+!marketing/**
+!scripts/build-bundles.mjs

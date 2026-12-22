@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Browser support line</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/public-pages.css">
+  <link rel="stylesheet" href="/browser-phone-line.css">
+  <script src="/browser-phone-line.js" defer></script>
+</head>
+<body class="browser-line-body public-page">
+  <main class="browser-line-card public-card">
+    <div class="browser-line-header"><span class="browser-line-icon" aria-hidden="true"></span><p class="public-eyebrow">Support line</p></div>
+    <h1 id="browser-line-name">Browser support line</h1>
+    <p id="browser-line-greeting" class="public-lead" role="status">Opening the support line…</p>
+    <section id="browser-line-menu" aria-labelledby="browser-line-menu-label" hidden>
+      <h2 id="browser-line-menu-label">Menu</h2>
+      <p class="browser-line-hint">Choose an option or press its number key.</p>
+      <div id="browser-line-options"></div>
+    </section>
+    <form id="browser-line-intake" hidden>
+      <label>Your name<input name="name" maxlength="80" autocomplete="name" required></label>
+      <label>Email address<input type="email" name="email" maxlength="254" autocomplete="email" required></label>
+      <label>How can we help?<textarea name="message" maxlength="2000" rows="4" required></textarea></label>
+      <button class="button primary" type="submit">Continue</button>
+    </form>
+    <p id="browser-line-status" role="alert" hidden></p>
+    <a id="browser-line-handoff" class="button primary" hidden></a>
+  </main>
+</body>
+</html>

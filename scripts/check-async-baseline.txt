@@ -1,0 +1,51 @@
+container-supervisor.mjs promise not awaited: serially(() => bringUp(initial));
+container-supervisor.mjs promise not awaited: serially(() => recover(proc));
+container-supervisor.mjs promise not awaited: serially(upgrade);
+container-supervisor.mjs promise stored in an object: listening
+db.mjs promise passed to a function that may not wait for it: (async () => { await frame.lock.acquire(); try { return await work(frame.connection); } finally { fr
+db.mjs promise passed to a function that may not wait for it: Promise.reject(error)
+db.mjs promise passed to a function that may not wait for it: Promise.reject(error)
+db.mjs promise passed to a function that may not wait for it: Promise.resolve(driver.pooled(work))
+db.mjs promise passed to a function that may not wait for it: Promise.resolve(work(driver.connection))
+db.mjs promise passed to a function that may not wait for it: Promise.resolve(work(frame.connection))
+hosting/cloudflare/worker.mjs promise passed to a function that may not wait for it: sent
+hosting/cloudflare/worker.mjs promise passed to a function that may not wait for it: this.sync(target, status).catch(error => { report(this.env, this.ctx, 'error', 'Bettercom release ch
+intercom-import.mjs promise stored in an object: promise: run
+intercom-reply-sync.mjs promise not awaited: (async () => { try { const result = await intercomImport.switchEmailConversations(workspace, { token
+mailboxes.mjs promise not awaited: scan(mailbox);
+server.mjs promise not awaited: customDomains.forget(connectedDomains);
+server.mjs promise stored in an object: temperament
+server.mjs promise stored in an object: temperament
+store.mjs promise stored in an object: running
+test/ai-temperament.test.mjs promise passed to a function that may not wait for it: Promise.resolve(-4)
+test/cloudflare-sqlite.test.mjs promise passed to a function that may not wait for it: done
+test/cloudflare-sqlite.test.mjs promise passed to a function that may not wait for it: exited
+test/db.test.mjs promise not awaited: db.transaction(async () => { await tick(); await db.run("INSERT INTO items (name) VALUES ('late')");
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: complete(independent, idp.response(independent.query, subject))
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: complete(pending, idp.response(pending.query, subject, override))
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: complete(setup, idp.response(setup.query, 'directory-owner'), owner)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: complete(unbound, idp.response(unbound.query, 'unbound'))
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: complete(valid, signed, passwordSession)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: complete(valid, signed, passwordSession)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: complete(valid, signed, passwordSession, false)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get('/api/account/two-factor', limited)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(`/api/workspaces/${other.id}/inbox`, limited)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(`/api/workspaces/${other.id}/inbox`, memberCookie)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(`/api/workspaces/${other.id}/inbox`, passwordSession)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(api + '/inbox', limited)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(api + '/inbox', memberCookie)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(api + '/inbox', passwordSession)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(api + '/inbox', passwordSession)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(api + '/inbox/stream', passwordSession)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(path + '/login', cookie)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: get(path + '/metadata')
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: post('/api/login', admin)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: post('/api/login', { email: user.email, password: user.password })
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: post('/api/workspaces', { name: 'Unavailable to SAML-only session' }, limited)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: post(api + '/saml', config, owner)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: post(api + '/saml/bind', { user: 1, subject: 'directory-owner' }, owner)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: post(api + '/saml/enforce', { enabled: true }, owner)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: post(api + '/saml/enforce', { enabled: true }, ownerSaml)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: post(api + '/scim', { enabled: true }, owner)
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: scim('/Groups', 'POST', { schemas: [scimSchema.group], displayName: 'Organization staff', members: [
+test/workspace-saml.test.mjs promise passed to a function that may not wait for it: scim('/Users', 'POST', { schemas: [scimSchema.user], userName: user.username, password: user.passwor

@@ -1,0 +1,5 @@
+@import url('/public-pages.css');
+
+/* Unsubscribe confirmation: one centered card (see public-pages.css). */
+.public-unsubscribe { max-width: 480px; }
+.public-unsubscribe .public-lead { margin-bottom: 24px; }

@@ -1,0 +1,183 @@
+/* Desk pages and dialogs inherit their control styling from this sheet. */
+/* Fields: 36px (32px with .desk-control-compact), 8px radius, --control-line border,
+   darker border on hover, --focus border + 3px soft ring on focus. */
+.desk-ui {
+  --desk-field-height: 36px;
+  --desk-field-radius: var(--radius-md, 8px);
+  --desk-field-border: var(--control-line);
+  --desk-field-fill: var(--surface, #fff);
+  --desk-field-font-size: 14px;
+  --desk-field-padding: 7px 10px;
+  --desk-menu-radius: var(--radius-lg, 12px);
+  --desk-menu-shadow: var(--shadow-pop, 0 8px 28px rgb(0 0 0 / .12));
+}
+.desk-ui :where(select, textarea, input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="button"], [type="submit"], [type="reset"], [type="image"])) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--desk-field-height);
+  padding: var(--desk-field-padding);
+  border: 1px solid var(--desk-field-border);
+  border-radius: var(--desk-field-radius);
+  background: var(--desk-field-fill);
+  color: var(--ink);
+  font-size: var(--desk-field-font-size);
+  font-weight: 400;
+  line-height: 1.35;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.desk-ui :where(textarea) { min-height: 72px; resize: vertical; line-height: 1.5; }
+.desk-ui :where(input, textarea)::placeholder { color: var(--quiet); }
+.desk-ui :where(select:enabled, textarea:enabled, input:enabled:not([type="hidden"], [type="range"], [type="checkbox"], [type="radio"])):hover {
+  border-color: var(--control-line-hover, var(--focus));
+}
+.desk-ui :where(select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="button"], [type="submit"], [type="reset"], [type="image"])):focus-visible {
+  border-color: var(--focus);
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--focus-ring, color-mix(in srgb, var(--focus) 22%, transparent));
+}
+.desk-ui :where(input[type="checkbox"], input[type="radio"], .button):focus-visible { outline-offset: 2px; }
+.desk-ui :where(input, select, textarea):user-invalid { border-color: var(--danger-line, var(--control-line)); }
+.desk-ui :where(select:disabled, textarea:disabled, input:disabled:not([type="checkbox"], [type="radio"]), textarea[readonly], input[readonly]) {
+  background: var(--inset, var(--hover));
+  color: var(--muted);
+}
+.desk-ui :where(select):disabled { cursor: default; }
+.desk-ui :where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--accent); }
+.desk-ui :where(input[type="checkbox"], input[type="radio"]) { width: 16px; height: 16px; }
+.desk-ui :where(.button) { border-radius: var(--desk-field-radius); }
+.desk-control-compact {
+  --desk-field-height: 32px;
+  --desk-field-font-size: 13px;
+  --desk-field-padding: 5px 9px;
+}
+@media (prefers-reduced-motion: reduce) { .desk-ui :where(select, textarea, input) { transition: none; } }
+
+/* Icon buttons are ghost buttons in the desk (transparent, no border, hover --hover). */
+.button.icon-button { border-color: transparent; background: transparent; color: var(--muted); }
+.button.icon-button:hover { border-color: transparent; background: var(--hover); color: var(--ink); }
+.button.icon-button:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--selected); color: var(--ink); }
+details[open] > summary.button.icon-button { background: var(--selected); color: var(--ink); }
+
+/* Search fields: icon + borderless input inside a field-styled label. 32px in toolbars. */
+.desk-ui :where(.search-field, .sequence-search, .ticket-search) {
+  min-height: 32px;
+  border: 1px solid var(--desk-field-border);
+  border-radius: var(--desk-field-radius);
+  background: var(--desk-field-fill);
+  color: var(--quiet);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.desk-ui :where(.search-field, .sequence-search, .ticket-search):hover { border-color: var(--control-line-hover, var(--desk-field-border)); }
+.desk-ui :where(.search-field, .sequence-search, .ticket-search):focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px var(--focus-ring, transparent); }
+.desk-ui :where(.search-field, .sequence-search, .ticket-search, .actions-search) input {
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+}
+/* The wrapper shows the focus ring; keep the inner input from drawing a second one. */
+.desk-ui :where(.search-field, .sequence-search, .ticket-search, .actions-search) input:focus-visible {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+/* Menus / popovers: 12px radius, pop shadow, 6px padding, 32px rows. */
+.desk-ui :where(.desk-actions-items, .workspace-menu, .account-menu, .sort-popover) {
+  border: 1px solid var(--dialog-border, transparent);
+  border-radius: var(--desk-menu-radius);
+  box-shadow: var(--desk-menu-shadow);
+}
+
+/* Keep the native select's keyboard, screen-reader, and form behavior. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .desk-ui select:where(:not([multiple], [size]:not([size="1"]))),
+  .desk-ui select:where(:not([multiple], [size]:not([size="1"])))::picker(select) { appearance: base-select; }
+  .desk-ui select:where(:not([multiple], [size]:not([size="1"])))::picker(select) {
+    margin-block: 4px;
+    max-block-size: min(21rem, 55dvh);
+    padding: 6px;
+    border: 1px solid var(--dialog-border, transparent);
+    border-radius: var(--desk-menu-radius);
+    background: var(--elevated, var(--desk-field-fill));
+    color: var(--ink);
+    box-shadow: var(--desk-menu-shadow);
+  }
+  /* A small muted chevron, as in Intercom, instead of the default ▼. Drawn with borders: CSP blocks data: images. */
+  .desk-ui select:where(:not([multiple], [size]:not([size="1"])))::picker-icon {
+    content: '';
+    flex: none;
+    align-self: center;
+    width: 6px;
+    height: 6px;
+    margin: -3px 2px 0 auto;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: rotate(45deg);
+  }
+  .desk-ui select:where(:not([multiple], [size]:not([size="1"]))) option {
+    min-height: 32px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    color: var(--ink);
+    font: inherit;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .desk-ui select:where(:not([multiple], [size]:not([size="1"]))) option:where(:enabled):is(:hover, :focus-visible) { background: var(--hover); }
+  .desk-ui select:where(:not([multiple], [size]:not([size="1"]))) option:checked { background: var(--selected, var(--accent-soft)); color: var(--ink); font-weight: 500; }
+  .desk-ui select:where(:not([multiple], [size]:not([size="1"]))) option:disabled { color: var(--quiet); }
+  .desk-ui select:where(:not([multiple], [size]:not([size="1"]))) option::checkmark { order: 1; margin-inline-start: auto; }
+}
+@media (max-width: 760px) and (pointer: coarse) {
+  .desk-ui, .desk-control-compact { --desk-field-font-size: 16px; }
+}
+
+.desk-field-hint { margin: 6px 0 0; color: var(--quiet); font-size: 12px; line-height: 1.45; }
+.desk-title-field {
+  min-width: 0;
+  width: min(100%, 18em);
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: var(--desk-field-radius);
+  color: var(--ink);
+  background: transparent;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.desk-title-field::placeholder { color: var(--quiet); }
+.desk-title-field:is(:hover, :focus) { border-color: var(--desk-field-border); background: var(--desk-field-fill); }
+.desk-choice-group {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--desk-field-border);
+  border-radius: var(--desk-field-radius);
+  background: var(--desk-field-fill);
+}
+.desk-choice-group legend { margin-bottom: 6px; padding: 0; color: var(--ink); font-size: 13px; font-weight: 500; }
+.desk-choice-group label:has(> input[type="radio"]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm, 6px);
+  color: var(--ink);
+  font-weight: 400;
+  cursor: pointer;
+}
+.desk-choice-group input[type="radio"] { width: 14px; height: 14px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); }
+.desk-choice-group label:has(> input:enabled):hover { background: var(--hover); }
+.desk-choice-group label:has(> input:checked) { background: var(--selected); color: var(--ink); font-weight: 500; }
+.desk-choice-group label:has(> input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+.desk-choice-group label:has(> input:focus-visible) input { outline: 0; }
+.desk-choice-group label:has(> input:disabled) { cursor: default; }

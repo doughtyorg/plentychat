@@ -1,0 +1,10 @@
+@import url('/public-pages.css');
+
+/* Email survey response, demo survey email and SMS preferences pages (see public-pages.css). */
+.survey-card form { margin-top: 4px; }
+.survey-card form h2 { margin: 0 0 4px; }
+.survey-card > h2 { margin-top: 0; }
+.survey-card.is-complete { text-align: center; }
+.survey-complete { display: grid; justify-items: center; padding-top: 8px; }
+.survey-complete p { margin: 0; color: var(--ink); font-size: 16px; font-weight: 500; }
+.survey-card.is-complete h1 + .public-lead { margin-bottom: 16px; }

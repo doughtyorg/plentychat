@@ -1,0 +1,14 @@
+#site-guides-view { overflow: auto; }
+#site-guides-content, #site-guides-error { margin: 0 auto; max-width: 1200px; }
+#site-guides-error:not([hidden]) { margin-bottom: 16px; }
+.site-guide-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block: 0; }
+.site-guide-heading { display: flex; gap: 8px; align-items: center; margin: 0; }
+.site-guide-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end; margin: 0; }
+#site-guides-content label { display: grid; gap: 6px; min-width: 0; color: var(--ink); font-size: 13px; font-weight: 500; }
+#site-guides-content :is(input:not([type="checkbox"], [type="radio"]), textarea, select) { width: 100%; }
+.site-guide-steps { display: grid; gap: 12px; margin-top: 0; }
+.site-guide-step { display: grid; gap: 12px; margin: 0; padding: 0 16px 16px; border: 1px solid var(--line); border-radius: var(--radius-lg, 12px); }
+.site-guide-step > button { justify-self: start; }
+.site-guide-share { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 16px; }
+.site-guide-share label { flex: 1 1 240px; }
+#site-guides-content td small { display: block; color: var(--muted); }

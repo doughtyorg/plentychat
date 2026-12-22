@@ -1,0 +1,52 @@
+/* Customer-facing browser support line (Intercom-style card; base look in public-pages.css). */
+.browser-line-body { justify-content: flex-start; }
+.browser-line-card { width: min(100%, 520px); }
+.browser-line-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.browser-line-header .public-eyebrow { margin: 0; }
+.browser-line-icon { position: relative; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+.browser-line-icon::before { content: ''; position: absolute; left: 11px; top: 9px; width: 14px; height: 18px; border: 2px solid currentColor; border-radius: 4px; }
+.browser-line-icon::after { content: ''; position: absolute; left: 16px; top: 22px; width: 4px; height: 2px; border-radius: 1px; background: currentColor; }
+.browser-line-card h1 { margin-bottom: 6px; }
+.browser-line-card #browser-line-greeting { margin-bottom: 0; }
+.browser-line-card #browser-line-greeting:empty { display: none; }
+.browser-line-card h2 { margin: 28px 0 2px; font-size: 15px; }
+.browser-line-card .browser-line-hint { margin: 0 0 12px; color: var(--quiet); font-size: 13px; }
+#browser-line-options { display: grid; gap: 8px; }
+.browser-line-card #browser-line-options .button {
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  white-space: normal;
+}
+.browser-line-card #browser-line-options .button:hover { border-color: var(--control-line); background: var(--hover); }
+.browser-line-card #browser-line-options .button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+.browser-line-key { display: inline-grid; flex: 0 0 auto; place-items: center; width: 28px; height: 28px; margin: 0; border: 1px solid var(--control-line); border-radius: 8px; background: var(--page); color: var(--muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+[aria-pressed="true"] > .browser-line-key { border-color: var(--accent); background: var(--accent); color: #fff; }
+#browser-line-intake { display: grid; gap: 16px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+#browser-line-intake label { display: grid; gap: 6px; }
+.browser-line-card :is(#browser-line-intake .button.primary, #browser-line-handoff) {
+  justify-self: start;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--primary-fill);
+  border-radius: 8px;
+  background: var(--primary-fill);
+  color: var(--primary-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.browser-line-card :is(#browser-line-intake .button.primary, #browser-line-handoff):hover { border-color: var(--primary-hover); background: var(--primary-hover); }
+#browser-line-handoff:not([hidden]) { display: inline-flex; margin-top: 20px; }
+#browser-line-status { margin: 16px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--danger-soft); color: var(--danger-ink); font-size: 14px; }
+@media (max-width: 480px) {
+  .browser-line-card :is(#browser-line-intake .button.primary, #browser-line-handoff) { justify-self: stretch; width: 100%; justify-content: center; }
+}
